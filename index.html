@@ -322,6 +322,14 @@ footer .logo img{display:block;margin:0 auto;width:clamp(230px,30vw,340px);heigh
   .rv,.ph.rv{opacity:1!important;transform:none!important;clip-path:none!important;}
   #intro{display:none!important;}
 }
+
+/* Optional analytics, separate from the landing-page content and animations. */
+#analytics-banner[hidden],#analytics-settings[hidden],#analytics-storage-note[hidden]{display:none;}
+#analytics-banner{position:fixed;z-index:90;inset:auto max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));max-width:760px;margin-inline:auto;padding:14px 18px;border:1px solid #d6cebd;border-radius:8px;background:#fffdf8;color:#26221b;box-shadow:0 4px 20px #15120c26;font:inherit;font-size:14px;line-height:1.55;}
+#analytics-banner a{color:inherit;text-decoration:underline;}
+.analytics-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.analytics-actions button{min-height:44px;padding:6px 14px;border:1px solid #534737;border-radius:4px;background:#fffdf8;color:#26221b;font:inherit;cursor:pointer;}
+#analytics-settings{border:0;background:transparent;color:#cfc8bb;text-decoration:underline;font:inherit;cursor:pointer;min-height:44px;padding:0 5px;}
 </style>
 </head>
 <body>
@@ -788,11 +796,20 @@ footer .logo img{display:block;margin:0 auto;width:clamp(230px,30vw,340px);heigh
   </div>
 </section>
 
+<aside id="analytics-banner" hidden aria-label="アクセス解析の設定">
+  <p>サイト改善のため、Google Analyticsで閲覧数や流入元を測定します。許可するまで計測しません。<a href="/analytics-privacy.html">アクセス解析について</a></p>
+  <div class="analytics-actions">
+    <button type="button" id="analytics-decline">許可しない</button>
+    <button type="button" id="analytics-allow">許可する</button>
+  </div>
+</aside>
 <footer>
   <div class="wrap">
     <p class="logo"><img src="assets/branding/7story-co-wordmark-white.png" alt="7STORY.CO" width="1200" height="304" loading="lazy" decoding="async"></p>
     <p class="footer-links"><a href="https://mamecan.jp/" target="_blank" rel="noopener">豆缶プロジェクト（オリジナルデザインの豆缶）</a></p>
     <p>本ページは製品紹介と一般的な情報提供を目的としたものです。</p>
+    <p class="footer-links"><a href="/analytics-privacy.html">アクセス解析とプライバシー</a> <button type="button" id="analytics-settings" aria-controls="analytics-banner" aria-expanded="false" hidden>アクセス解析の設定</button></p>
+    <p id="analytics-storage-note" role="status" hidden>ブラウザに設定を保存できないため、計測は開始していません。</p>
   </div>
 </footer>
 
@@ -923,6 +940,91 @@ footer .logo img{display:block;margin:0 auto;width:clamp(230px,30vw,340px);heigh
   var guard=setInterval(function(){check();if(pending.length===0)clearInterval(guard);},1500);
   setTimeout(function(){clearInterval(guard);pending.forEach(function(el){el.classList.add("in");});pending=[];},15000);
 
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  if (location.hostname !== "7story.co.jp") return;
+  var key = "7story.analytics.v1";
+  var id = "G-21SJPG62BK";
+  var banner = document.getElementById("analytics-banner");
+  var settings = document.getElementById("analytics-settings");
+  var allow = document.getElementById("analytics-allow");
+  var decline = document.getElementById("analytics-decline");
+  var loaded = false;
+  function read() {
+    try { return localStorage.getItem(key); } catch (error) { return null; }
+  }
+  function start() {
+    if (loaded) return;
+    loaded = true;
+    window["ga-disable-" + id] = false;
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag("consent", "default", {analytics_storage:"granted", ad_storage:"denied", ad_user_data:"denied", ad_personalization:"denied"});
+    gtag("js", new Date());
+    var cleaned = new URL(location.pathname, location.origin);
+    var query = new URLSearchParams(location.search);
+    ["utm_source", "utm_medium", "utm_campaign", "utm_id", "utm_content", "utm_term"].forEach(function (name) {
+      var value = query.get(name);
+      if (value && /^[a-z0-9._~+-]{1,80}$/i.test(value)) cleaned.searchParams.set(name, value);
+    });
+    var referrer = "";
+    try { if (document.referrer) referrer = new URL(document.referrer).origin + "/"; } catch (error) {}
+    gtag("config", id, {
+      page_location:cleaned.href, page_referrer:referrer,
+      allow_google_signals:false, allow_ad_personalization_signals:false,
+      cookie_expires:15552000, cookie_update:false
+    });
+    var tag = document.createElement("script");
+    tag.id = "sevenstory-google-tag";
+    tag.async = true;
+    tag.referrerPolicy = "strict-origin";
+    tag.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+    document.head.appendChild(tag);
+  }
+  function hide() {
+    banner.hidden = true;
+    settings.setAttribute("aria-expanded", "false");
+  }
+  function show() {
+    banner.hidden = false;
+    settings.setAttribute("aria-expanded", "true");
+  }
+  function save(choice) {
+    try { localStorage.setItem(key, choice); } catch (error) {
+      if (choice === "yes") return false;
+    }
+    return true;
+  }
+  function stop() {
+    window["ga-disable-" + id] = true;
+    ["_ga", "_ga_" + id.slice(2)].forEach(function (name) {
+      document.cookie = name + "=; Max-Age=0; Path=/";
+      document.cookie = name + "=; Max-Age=0; Path=/; Domain=7story.co.jp";
+    });
+  }
+  settings.hidden = false;
+  settings.addEventListener("click", function () {
+    if (banner.hidden) { show(); allow.focus(); } else hide();
+  });
+  allow.addEventListener("click", function () {
+    var chosen = save("yes");
+    if (chosen && !loaded) start();
+    else if (chosen && window["ga-disable-" + id]) { location.reload(); return; }
+    hide();
+    if (!chosen) document.getElementById("analytics-storage-note").hidden = false;
+    settings.focus({preventScroll:true});
+  });
+  decline.addEventListener("click", function () {
+    save("no");
+    if (loaded) stop();
+    hide();
+    settings.focus({preventScroll:true});
+  });
+  if (read() === "yes") start();
+  else if (read() !== "no") show();
 })();
 </script>
 </body>
