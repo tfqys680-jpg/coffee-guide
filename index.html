@@ -12,11 +12,13 @@
 <meta property="og:title" content="7Story.co｜缶に閉じ込めた、一杯の物語。">
 <meta property="og:description" content="プルトップ缶入りスペシャルティコーヒー豆。大阪・立ち飲みスタンドの日常とともに。">
 <meta property="og:url" content="https://7story.co.jp/">
-<meta property="og:image" content="https://7story.co.jp/assets/photos/shop-17.jpg">
-<meta property="og:image:width" content="1108">
-<meta property="og:image:height" content="1477">
+<meta property="og:image" content="https://7story.co.jp/assets/og/7story-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="夕暮れの大阪・福島の街角に灯る7Story.coの店先">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://7story.co.jp/assets/photos/shop-17.jpg">
+<meta name="twitter:image" content="https://7story.co.jp/assets/og/7story-og-1200x630.jpg">
+<meta name="twitter:image:alt" content="夕暮れの大阪・福島の街角に灯る7Story.coの店先">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
@@ -24,6 +26,61 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://7story.co.jp/#website",
+      "url": "https://7story.co.jp/",
+      "name": "7Story.co",
+      "inLanguage": "ja",
+      "publisher": { "@id": "https://7story.co.jp/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://7story.co.jp/#organization",
+      "name": "7Story.co",
+      "url": "https://7story.co.jp/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://7story.co.jp/assets/favicon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "description": "プルトップ缶入りのスペシャルティコーヒー豆と、大阪・福島の立ち飲みコーヒースタンド「Standing Coffee」。",
+      "sameAs": ["https://www.instagram.com/7_story.co/"]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://7story.co.jp/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "スペシャルティコーヒーとは何ですか？",
+          "acceptedAnswer": { "@type": "Answer", "text": "生産地から一杯まで品質管理され、専門の評価者によるカッピングで高評価を得たコーヒーのことです。産地ごとの個性ある風味を楽しめるのが特徴です。" }
+        },
+        {
+          "@type": "Question",
+          "name": "豆のまま届きますか？",
+          "acceptedAnswer": { "@type": "Answer", "text": "はい。缶の中は焙煎豆のままです。風味の持ちは豆のままが圧倒的に有利なので、淹れる直前に挽くのがおすすめです。" }
+        },
+        {
+          "@type": "Question",
+          "name": "開封後の保存方法は？",
+          "acceptedAnswer": { "@type": "Answer", "text": "缶のフタを閉じて直射日光を避けた常温の暗所へ。開封後は2週間程度で飲み切るのがおすすめです。" }
+        },
+        {
+          "@type": "Question",
+          "name": "デカフェはどんな製法ですか？",
+          "acceptedAnswer": { "@type": "Answer", "text": "薬品を使わず水の力でカフェインを除去するマウンテンウォータープロセスの豆を使用しています（缶の刻印に基づく表記です）。" }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <style>
 :root{
   --bg:#ffffff; --ink:#141414; --mut:#6f6b64; --line:#e4e1db; --dark:#101010; --accent:#b45f2f;
@@ -72,6 +129,8 @@ header.over-hero nav a{color:#f2efe9;}
 }
 .banner .cap .eyebrow{font-family:"Oswald",sans-serif;font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:#e6ddce;}
 .banner .cap .title{font-family:"Oswald",sans-serif;font-size:clamp(42px,8vw,88px);line-height:1.08;letter-spacing:.08em;text-transform:uppercase;color:#fff;font-weight:600;text-shadow:0 2px 24px rgba(0,0,0,.35);}
+.banner .cap .hero-heading{display:flex;flex-direction:column;align-items:center;gap:14px;font-size:inherit;font-weight:inherit;}
+.banner .cap .hero-heading>span{display:block;}
 .banner .cap .jp{font-size:clamp(13px,1.6vw,16px);color:#f2efe9;font-weight:500;text-shadow:0 1px 12px rgba(0,0,0,.4);}
 .banner .cap .btn-ghost{margin-top:14px;}
 .btn-ghost{display:inline-block;font-family:"Oswald","Noto Sans JP",sans-serif;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#fff;border:1px solid #fff;padding:14px 40px;text-decoration:none;background:transparent;transition:background .35s,color .35s;}
@@ -84,7 +143,8 @@ header.over-hero nav a{color:#f2efe9;}
   justify-content:flex-end;align-items:flex-start;gap:3px;padding:0 26px 18px;text-align:left;
   background:var(--anniversary-shade),var(--banner-shade);
 }
-#hero:has(.anniversary:not([hidden])) .cap .eyebrow{display:none;}
+#hero:has(.anniversary:not([hidden])) .cap .eyebrow{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+#hero:has(.anniversary:not([hidden])) .cap .hero-heading{align-items:flex-start;gap:3px;}
 #hero:has(.anniversary:not([hidden])) .cap .title{font-size:16px;}
 #hero:has(.anniversary:not([hidden])) .cap .title br{display:none;}
 #hero:has(.anniversary:not([hidden])) .cap .jp{font-size:11px;}
@@ -319,8 +379,10 @@ footer .logo img{display:block;margin:0 auto;width:clamp(230px,30vw,340px);heigh
 <div class="banner" id="hero">
   <img src="assets/photos/shop-17.jpg" alt="大阪の街角に立つ7story.coの店舗外観" style="object-position:center 72%;" fetchpriority="high" decoding="async">
   <div class="cap">
-    <p class="eyebrow">OSAKA, JAPAN</p>
-    <h1 class="title">STANDING<br> COFFEE</h1>
+    <h1 class="hero-heading">
+      <span class="eyebrow">7Story.co — Fukushima, Osaka</span>
+      <span class="title">STANDING<br> COFFEE</span>
+    </h1>
     <p class="jp">街角のガレージが、立ち飲みのコーヒースタンド。</p>
     <a class="btn-ghost" href="#shop">THE STANDを見る</a>
   </div>
