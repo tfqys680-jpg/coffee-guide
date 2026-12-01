@@ -207,7 +207,7 @@ h2{font-size:15px;color:var(--mut);font-weight:500;line-height:1.9;margin-bottom
 .topics-ig:hover{opacity:.55;}
 .topics-list{list-style:none;border-top:1px solid var(--ink);}
 .topics-list li{border-bottom:1px solid var(--line);}
-.topics-list a{display:grid;grid-template-columns:104px 110px 1fr 22px;align-items:baseline;gap:18px;padding:22px 6px;text-decoration:none;color:inherit;transition:background .35s;}
+.topics-list a,.topics-entry{display:grid;grid-template-columns:104px 110px 1fr 22px;align-items:baseline;gap:18px;padding:22px 6px;text-decoration:none;color:inherit;transition:background .35s;}
 .topics-list a:hover,.topics-list a:focus-visible{background:#f6f4f0;}
 .topics-date{font-family:"Oswald",sans-serif;font-size:12.5px;letter-spacing:.14em;color:var(--mut);}
 .topics-tag{font-family:"Oswald",sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);border:1px solid var(--ink);padding:4px 0;text-align:center;justify-self:start;width:110px;}
@@ -219,7 +219,7 @@ h2{font-size:15px;color:var(--mut);font-weight:500;line-height:1.9;margin-bottom
 .topics-note{margin-top:22px;font-size:11px;color:var(--mut);}
 @media(max-width:760px){
   #topics{padding:64px 0 72px;}
-  .topics-list a{grid-template-columns:auto auto 1fr 20px;grid-template-areas:"date tag . arrow" "body body body body";gap:10px 12px;padding:20px 4px;align-items:center;}
+  .topics-list a,.topics-entry{grid-template-columns:auto auto 1fr 20px;grid-template-areas:"date tag . arrow" "body body body body";gap:10px 12px;padding:20px 4px;align-items:center;}
   .topics-date{grid-area:date;}
   .topics-tag{grid-area:tag;width:auto;padding:3px 10px;}
   .topics-body{grid-area:body;}
@@ -414,6 +414,15 @@ footer .logo img{display:block;margin:0 auto;width:clamp(230px,30vw,340px);heigh
     </article>
 
     <ul class="topics-list">
+      <li class="rv"><article class="topics-entry" aria-labelledby="second-anniversary-title">
+        <time class="topics-date en" datetime="2026-11-29">2026.11.29</time>
+        <span class="topics-tag">ANNIVERSARY</span>
+        <div class="topics-body">
+          <h3 id="second-anniversary-title">7Story.co 2nd Anniversary（2周年）</h3>
+          <p>皆さまに支えられ、無事に2周年を迎えました。いつも足を運んでくださる皆さま、7Story.coを応援してくださる皆さまに、心より感謝申し上げます。3年目も、一杯のコーヒーを通じて、心ほどける時間と新しい出会いをお届けします。</p>
+        </div>
+      </article></li>
+
       <li class="rv"><a href="https://mamecan.jp/" target="_blank" rel="noopener">
         <span class="topics-date en">2026.10.02</span>
         <span class="topics-tag">PROJECT</span>
@@ -565,7 +574,7 @@ footer .logo img{display:block;margin:0 auto;width:clamp(230px,30vw,340px);heigh
       </a></li>
     </ul>
 
-    <p class="topics-note rv">※各トピックをクリックすると、当日の写真と詳細（Instagram）をご覧いただけます。</p>
+    <p class="topics-note rv">※リンクのあるトピックは、クリックすると関連サイトやInstagramで写真・詳細をご覧いただけます。</p>
   </div>
 </section>
 
