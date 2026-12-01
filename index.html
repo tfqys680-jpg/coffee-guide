@@ -97,7 +97,7 @@ header.over-hero nav a{color:#f2efe9;}
   display:grid;place-items:center;padding:64px 18px;
   color:#fff6e9;text-align:center;pointer-events:none;
 }
-.anniversary[hidden],.anniversary-clock[hidden],.anniversary-status[hidden]{display:none;}
+.anniversary[hidden]{display:none;}
 .anniversary-inner{width:min(100%,560px);}
 .anniversary-rule{
   display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,24px);
@@ -128,28 +128,8 @@ header.over-hero nav a{color:#f2efe9;}
   line-height:1.3;letter-spacing:.34em;text-transform:uppercase;margin:6px 0 10px;
   text-shadow:0 2px 8px #100a06;
 }
-.anniversary-clock{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.5vw,16px);
-  width:min(100%,480px);margin:11px auto 0;
-}
-.anniversary-clock-part{display:flex;flex-direction:column;gap:6px;min-width:0;}
-.anniversary-value{
-  display:grid;place-items:center;position:relative;border:1px solid #9d8b7e;border-radius:8px;
-  min-height:1.2em;
-  font:bold clamp(32px,7vw,min(7.4vh,63px))/1 Cambria,Georgia,serif;
-  font-variant-numeric:lining-nums tabular-nums;
-  background:linear-gradient(#3b342e,#161310 49%,#100e0c 50%,#221c18);
-  box-shadow:inset 0 1px 1px #ffffff36,0 4px 15px #0007;
-  text-shadow:0 2px 2px #000;
-}
-.anniversary-value::after{
-  content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid #090706a6;
-}
-.anniversary-unit{
-  font-family:"Oswald",sans-serif;font-size:clamp(10px,1.2vw,14px);line-height:1.25;
-  letter-spacing:.21em;text-transform:uppercase;text-shadow:0 2px 5px #000;
-}
-.anniversary-status{margin-top:12px;font-size:16px;font-weight:700;text-shadow:0 2px 5px #000;}
+.anniversary-status{margin-top:12px;font-size:clamp(23px,4vw,32px);font-weight:700;line-height:1.5;text-shadow:0 2px 8px #100a06;}
+.anniversary-thanks{margin-top:12px;font-size:clamp(14px,2.3vw,16px);line-height:1.9;text-shadow:0 2px 8px #100a06;}
 .anniversary-motto{
   margin:10px auto 12px;font:italic clamp(17px,2.25vw,27px)/1.2 Georgia,serif;
   text-shadow:0 2px 8px #000;
@@ -162,15 +142,6 @@ header.over-hero nav a{color:#f2efe9;}
 }
 .anniversary-link:hover,.anniversary-link:focus-visible{background:#fff6e9;color:#17110d;}
 .anniversary-link:focus-visible{outline:2px solid #fff6e9;outline-offset:4px;}
-.anniversary-info{
-  margin-bottom:28px;padding:24px clamp(18px,4vw,40px);
-  border:1px solid var(--line);border-left:3px solid var(--accent);background:#f6f4f0;
-  scroll-margin-top:90px;
-}
-.anniversary-info h3{font-size:clamp(18px,3vw,24px);line-height:1.5;margin:4px 0 9px;}
-.anniversary-info p:not(.en){font-size:14px;margin-bottom:6px;}
-.anniversary-info .en{color:#7c3d21;font-size:11px;}
-.anniversary-info a{color:var(--ink);text-underline-offset:4px;}
 @media(max-width:1100px){
   #hero:has(.anniversary:not([hidden])) .cap{align-items:center;padding-bottom:12px;}
   #hero:has(.anniversary:not([hidden])) .cap .title,
@@ -189,7 +160,6 @@ header.over-hero nav a{color:#f2efe9;}
   }
   .anniversary{padding-inline:16px;}
   .anniversary-mark{font-size:min(65vw,34vh,305px);font-size:min(65vw,34svh,305px);}
-  .anniversary-clock{max-width:390px;}
 }
 @media(prefers-reduced-motion:reduce){.anniversary-link{transition:none;}}
 
@@ -354,36 +324,17 @@ footer .logo img{display:block;margin:0 auto;width:clamp(230px,30vw,340px);heigh
     <p class="jp">街角のガレージが、立ち飲みのコーヒースタンド。</p>
     <a class="btn-ghost" href="#shop">THE STANDを見る</a>
   </div>
-  <section class="anniversary" id="anniversary" aria-labelledby="anniversary-title" hidden
-    data-start="2026-11-28T00:00:00+09:00" data-end="2026-11-30T00:00:00+09:00">
+  <section class="anniversary" id="anniversary" aria-labelledby="anniversary-title">
     <div class="anniversary-inner">
       <p class="anniversary-rule en" lang="en">Osaka, Japan</p>
       <h2 class="anniversary-title" id="anniversary-title" lang="en">
         <span class="anniversary-mark" aria-hidden="true">02</span>
         <span class="anniversary-name">2nd Anniversary</span>
       </h2>
-      <p class="anniversary-rule en" lang="en">
-        <span><time datetime="2026-11-28">Nov 28</time>–<time datetime="2026-11-29">29, 2026</time></span>
-      </p>
-      <div class="anniversary-clock" role="timer" aria-label="開催日までの残り時間" hidden>
-        <div class="anniversary-clock-part">
-          <span class="anniversary-value" data-count="days"></span><span class="anniversary-unit" lang="en">Days</span>
-        </div>
-        <div class="anniversary-clock-part">
-          <span class="anniversary-value" data-count="hours"></span><span class="anniversary-unit" lang="en">Hours</span>
-        </div>
-        <div class="anniversary-clock-part">
-          <span class="anniversary-value" data-count="minutes"></span><span class="anniversary-unit" lang="en">Min</span>
-        </div>
-        <div class="anniversary-clock-part">
-          <span class="anniversary-value" data-count="seconds"></span><span class="anniversary-unit" lang="en">Sec</span>
-        </div>
-      </div>
-      <p class="anniversary-status" hidden>2周年イベント開催日</p>
+      <p class="anniversary-status">おかげさまで、2周年。</p>
+      <p class="anniversary-thanks">いつも7Story.coを支えてくださる皆さまへ、<br>心からの感謝を。<br>3年目も、一杯のコーヒーから、新しい物語を。</p>
       <p class="anniversary-motto" lang="en">coffee has stories, so do you.</p>
-      <a class="anniversary-link en" href="#anniversary-info" aria-label="Anniversary Info（2周年イベント案内）">
-        <span lang="en">Anniversary Info</span><span aria-hidden="true">›</span>
-      </a>
+      <a class="anniversary-link" href="#topics">2周年のご挨拶と最新のお知らせ</a>
     </div>
   </section>
 </div>
@@ -404,15 +355,6 @@ footer .logo img{display:block;margin:0 auto;width:clamp(230px,30vw,340px);heigh
       <a class="topics-ig rv" href="https://www.instagram.com/7_story.co/" target="_blank" rel="noopener">INSTAGRAMで最新の発信を見る →</a>
     </div>
 
-    <article class="anniversary-info" id="anniversary-info" aria-labelledby="anniversary-info-title" hidden>
-      <p class="en" lang="en">7Story.co · 2nd Anniversary</p>
-      <h3 id="anniversary-info-title">2周年イベントのお知らせ</h3>
-      <p><strong><time datetime="2026-11-28">2026年11月28日（土）</time>・<time datetime="2026-11-29">29日（日）</time></strong></p>
-      <p>7Story.coの2周年を記念し、大阪・福島のStanding Coffeeでイベントを開催します。</p>
-      <p>大阪府大阪市福島区福島1丁目2-4 ヤタリュウビル1F</p>
-      <p><a href="https://www.instagram.com/7_story.co/" target="_blank" rel="noopener">公式Instagramで最新のお知らせを見る ↗</a></p>
-    </article>
-
     <ul class="topics-list">
       <li class="rv"><article class="topics-entry" aria-labelledby="second-anniversary-title">
         <time class="topics-date en" datetime="2026-11-29">2026.11.29</time>
@@ -422,6 +364,116 @@ footer .logo img{display:block;margin:0 auto;width:clamp(230px,30vw,340px);heigh
           <p>皆さまに支えられ、無事に2周年を迎えました。いつも足を運んでくださる皆さま、7Story.coを応援してくださる皆さまに、心より感謝申し上げます。3年目も、一杯のコーヒーを通じて、心ほどける時間と新しい出会いをお届けします。</p>
         </div>
       </article></li>
+
+      <li class="rv"><a href="https://www.instagram.com/7_story.co/p/DgOH8A7zOio/" target="_blank" rel="noopener">
+        <time class="topics-date en" datetime="2026-11-26">2026.11.26</time>
+        <span class="topics-tag">MENU</span>
+        <span class="topics-body">
+          <h3>2周年記念・限定ドリップパックをリリース</h3>
+          <p>フルーティーなコロンビアのブレンドを、手軽に楽しめる限定ドリップパックに。お湯を注いで浸すだけで、日常にもお出かけにも寄り添う一杯です。</p>
+        </span>
+        <span class="topics-arrow" aria-hidden="true">↗</span>
+      </a></li>
+
+      <li class="rv"><a href="https://www.instagram.com/7_story.co/p/Df54Ukpk3Qw/" target="_blank" rel="noopener">
+        <time class="topics-date en" datetime="2026-11-18">2026.11.18</time>
+        <span class="topics-tag">MENU</span>
+        <span class="topics-body">
+          <h3>肌寒い日に、フルーティーなカフェラテを</h3>
+          <p>ミルクを合わせることで広がる香りと甘さ。ブラックとはひと味違う、7Story.coこだわりの温かいカフェラテをご紹介しました。</p>
+        </span>
+        <span class="topics-arrow" aria-hidden="true">↗</span>
+      </a></li>
+
+      <li class="rv"><a href="https://www.instagram.com/7_story.co/p/DfrP8-iswcl/" target="_blank" rel="noopener">
+        <time class="topics-date en" datetime="2026-11-13">2026.11.13</time>
+        <span class="topics-tag">COMMUNITY</span>
+        <span class="topics-body">
+          <h3>2周年を前に、皆さまへ感謝を込めて</h3>
+          <p>日々コーヒーを淹れ、皆さまと同じ時間を過ごせることへの感謝を。何気ない一日が少し特別になる場所でありたいという思いを綴りました。</p>
+        </span>
+        <span class="topics-arrow" aria-hidden="true">↗</span>
+      </a></li>
+
+      <li class="rv"><a href="https://www.instagram.com/7_story.co/reel/DfasylGBQAr/" target="_blank" rel="noopener">
+        <time class="topics-date en" datetime="2026-11-06">2026.11.06</time>
+        <span class="topics-tag">EVENT</span>
+        <span class="topics-body">
+          <h3>2周年アニバーサリーイベントのご案内</h3>
+          <p>11月28日・29日の2日間のアニバーサリーイベントをご案内。いつも来てくださる方も、初めての方も、一緒にコーヒーを楽しめる時間をお知らせしました。</p>
+        </span>
+        <span class="topics-arrow" aria-hidden="true">↗</span>
+      </a></li>
+
+      <li class="rv"><a href="https://www.instagram.com/7_story.co/reel/DfPG9VJuAFl/" target="_blank" rel="noopener">
+        <time class="topics-date en" datetime="2026-11-02">2026.11.02</time>
+        <span class="topics-tag">ANNIVERSARY</span>
+        <span class="topics-body">
+          <h3>7Story.co 2周年イベントの開催を発表</h3>
+          <p>11月29日の2周年に向け、11月28日・29日のイベント開催を発表。周年限定のスペシャルティコーヒーやオリジナルグッズなどの企画をご紹介しました。</p>
+        </span>
+        <span class="topics-arrow" aria-hidden="true">↗</span>
+      </a></li>
+
+      <li class="rv"><a href="https://www.instagram.com/7_story.co/p/De5pVwBOZZe/" target="_blank" rel="noopener">
+        <time class="topics-date en" datetime="2026-10-24">2026.10.24</time>
+        <span class="topics-tag">COMMUNITY</span>
+        <span class="topics-body">
+          <h3>コーヒーから、日常に小さな幸せを</h3>
+          <p>「ここに来てよかった」と思える場所へ。美味しい一杯とともに、少し元気になれる時間や笑顔を届けたいという思いをご紹介しました。</p>
+        </span>
+        <span class="topics-arrow" aria-hidden="true">↗</span>
+      </a></li>
+
+      <li class="rv"><a href="https://www.instagram.com/7_story.co/p/DemAYTmhE3R/" target="_blank" rel="noopener">
+        <time class="topics-date en" datetime="2026-10-17">2026.10.17</time>
+        <span class="topics-tag">MENU</span>
+        <span class="topics-body">
+          <h3>華やかなコーヒーとミルクの甘さを、一杯に</h3>
+          <p>フルーティーなコーヒーは、ミルクとの相性も魅力。華やかな風味とまろやかな甘さが合わさるカフェラテで、ほっとひと息を。</p>
+        </span>
+        <span class="topics-arrow" aria-hidden="true">↗</span>
+      </a></li>
+
+      <li class="rv"><a href="https://www.instagram.com/7_story.co/p/DeXjJ2czJxh/" target="_blank" rel="noopener">
+        <time class="topics-date en" datetime="2026-10-11">2026.10.11</time>
+        <span class="topics-tag">SCENE</span>
+        <span class="topics-body">
+          <h3>コーヒー片手に、大阪・福島を街歩き</h3>
+          <p>個性豊かなお店が並ぶ福島から、堂島川の水辺や大阪中之島美術館へ。賑やかな街並みと穏やかな景色を、一杯とともに楽しむ過ごし方をご紹介しました。</p>
+        </span>
+        <span class="topics-arrow" aria-hidden="true">↗</span>
+      </a></li>
+
+      <li class="rv"><a href="https://www.instagram.com/7_story.co/p/DeQC_axzsc9/" target="_blank" rel="noopener">
+        <time class="topics-date en" datetime="2026-10-08">2026.10.08</time>
+        <span class="topics-tag">INFO</span>
+        <span class="topics-body">
+          <h3>忙しい日にも、テイクアウトで美味しい一杯を</h3>
+          <p>ゆっくり過ごす時間がない日も、気軽にお立ち寄りください。できる限りスピーディーに、心を込めてコーヒーをご用意します。</p>
+        </span>
+        <span class="topics-arrow" aria-hidden="true">↗</span>
+      </a></li>
+
+      <li class="rv"><a href="https://www.instagram.com/7_story.co/p/DeEEutATS6E/" target="_blank" rel="noopener">
+        <time class="topics-date en" datetime="2026-10-04">2026.10.04</time>
+        <span class="topics-tag">MENU</span>
+        <span class="topics-body">
+          <h3>豆ごとの個性を、飲み比べて楽しむ</h3>
+          <p>豆が変われば、香りも味わいもさまざま。気になる一杯をシェアしたり、お気に入りをもう一杯楽しんだり、自分らしいコーヒーの時間を。</p>
+        </span>
+        <span class="topics-arrow" aria-hidden="true">↗</span>
+      </a></li>
+
+      <li class="rv"><a href="https://www.instagram.com/7_story.co/p/DeECel-TFVV/" target="_blank" rel="noopener">
+        <time class="topics-date en" datetime="2026-10-03">2026.10.03</time>
+        <span class="topics-tag">INFO</span>
+        <span class="topics-body">
+          <h3>その日の気分で、気軽に楽しむコーヒーを</h3>
+          <p>フルーティーで甘く、飲み終わったあとまで心地よい一杯を。難しく考えず、その日の気分で楽しめるコーヒーをご紹介しました。</p>
+        </span>
+        <span class="topics-arrow" aria-hidden="true">↗</span>
+      </a></li>
 
       <li class="rv"><a href="https://mamecan.jp/" target="_blank" rel="noopener">
         <span class="topics-date en">2026.10.02</span>
@@ -826,45 +878,6 @@ footer .logo img{display:block;margin:0 auto;width:clamp(230px,30vw,340px);heigh
 (function(){
   "use strict";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // カウントダウンは日本時間の開催初日まで。イベント終了後は通常のトップへ。
-  var anniversary=document.getElementById("anniversary");
-  var anniversaryInfo=document.getElementById("anniversary-info");
-  var anniversaryClock=anniversary.querySelector(".anniversary-clock");
-  var anniversaryStatus=anniversary.querySelector(".anniversary-status");
-  var countValues=anniversaryClock.querySelectorAll("[data-count]");
-  var startsAt=Date.parse(anniversary.dataset.start);
-  var endsAt=Date.parse(anniversary.dataset.end);
-  var anniversaryTimeout;
-  function updateAnniversary(){
-    clearTimeout(anniversaryTimeout);
-    var now=Date.now();
-    var eventOver=now>=endsAt;
-    anniversary.hidden=eventOver;
-    anniversaryInfo.hidden=eventOver;
-    if(eventOver)return;
-
-    var countingDown=now<startsAt;
-    anniversaryClock.hidden=!countingDown;
-    anniversaryStatus.hidden=countingDown;
-    if(!countingDown){
-      anniversaryTimeout=setTimeout(updateAnniversary,endsAt-now);
-      return;
-    }
-
-    var seconds=Math.ceil((startsAt-now)/1000);
-    var parts=[Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60];
-    countValues.forEach(function(el,index){
-      var value=String(parts[index]).padStart(2,"0");
-      if(el.textContent!==value)el.textContent=value;
-    });
-    anniversaryTimeout=setTimeout(updateAnniversary,1000-(now%1000));
-  }
-  updateAnniversary();
-  window.addEventListener("pageshow",updateAnniversary);
-  document.addEventListener("visibilitychange",function(){
-    if(!document.hidden)updateAnniversary();
-  });
 
   // intro（1セッション1回）
   var showIntro=false;
