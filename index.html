@@ -81,7 +81,9 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Web fonts load without blocking the first paint; system fonts show until they arrive. -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@400;500;600&display=swap"></noscript>
 <style>
 :root{
   --bg:#ffffff; --ink:#141414; --mut:#6f6b64; --line:#e4e1db; --dark:#101010; --accent:#b45f2f;
@@ -392,7 +394,7 @@ footer .logo img{display:block;margin:0 auto;width:clamp(230px,30vw,340px);heigh
 </header>
 
 <div class="banner" id="hero">
-  <img src="assets/photos/shop-17.jpg" width="1108" height="1477" alt="大阪の街角に立つ7story.coの店舗外観" style="object-position:center 72%;" fetchpriority="high" decoding="async">
+  <img src="assets/photos/shop-17.jpg" width="1108" height="1477" srcset="assets/photos/shop-17-480w.webp 480w, assets/photos/shop-17-800w.webp 800w, assets/photos/shop-17-1108w.webp 1108w" sizes="max(100vw, 74vh)" alt="大阪の街角に立つ7story.coの店舗外観" style="object-position:center 72%;" fetchpriority="high" decoding="async">
   <div class="cap">
     <p class="eyebrow">OSAKA, JAPAN</p>
     <p class="title">STANDING<br> COFFEE</p>
@@ -713,31 +715,31 @@ footer .logo img{display:block;margin:0 auto;width:clamp(230px,30vw,340px);heigh
 
     <div class="masonry">
       <figure>
-        <div class="ph rv"><img src="assets/photos/shop-01.jpg" width="1108" height="1477" alt="開け放したシャッターの店内でコーヒーを楽しむお客さま" loading="lazy" decoding="async"></div>
+        <div class="ph rv"><img src="assets/photos/shop-01.jpg" width="1108" height="1477" srcset="assets/photos/shop-01-480w.webp 480w, assets/photos/shop-01-800w.webp 800w, assets/photos/shop-01-1108w.webp 1108w" sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1208px) calc((100vw - 80px) / 3), 376px" alt="開け放したシャッターの店内でコーヒーを楽しむお客さま" loading="lazy" decoding="async"></div>
         <figcaption class="pcap rv"><span class="pen">Afternoon</span><span class="pjp">開けっぱなしのシャッターと、午後のひととき。</span></figcaption>
       </figure>
       <figure>
-        <div class="ph rv"><img src="assets/photos/shop-10.jpg" width="1108" height="1477" alt="カウンターでハンドドリップするバリスタと店内のお客さま" loading="lazy" decoding="async"></div>
+        <div class="ph rv"><img src="assets/photos/shop-10.jpg" width="1108" height="1477" srcset="assets/photos/shop-10-480w.webp 480w, assets/photos/shop-10-800w.webp 800w, assets/photos/shop-10-1108w.webp 1108w" sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1208px) calc((100vw - 80px) / 3), 376px" alt="カウンターでハンドドリップするバリスタと店内のお客さま" loading="lazy" decoding="async"></div>
         <figcaption class="pcap rv"><span class="pen">Counter</span><span class="pjp">カウンター越しに、一杯ずつハンドドリップ。</span></figcaption>
       </figure>
       <figure>
-        <div class="ph rv"><img src="assets/photos/shop-15.jpg" width="1108" height="1477" alt="ドラム缶テーブルでコーヒーを楽しむ二人のお客さま" loading="lazy" decoding="async"></div>
+        <div class="ph rv"><img src="assets/photos/shop-15.jpg" width="1108" height="1477" srcset="assets/photos/shop-15-480w.webp 480w, assets/photos/shop-15-800w.webp 800w, assets/photos/shop-15-1108w.webp 1108w" sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1208px) calc((100vw - 80px) / 3), 376px" alt="ドラム缶テーブルでコーヒーを楽しむ二人のお客さま" loading="lazy" decoding="async"></div>
         <figcaption class="pcap rv"><span class="pen">Take a Seat</span><span class="pjp">ドラム缶のテーブルで、ふらりと二人。</span></figcaption>
       </figure>
       <figure>
-        <div class="ph rv"><img src="assets/photos/shop-09.jpg" width="1003" height="1568" alt="ドリッパーとケトルが並ぶ抽出カウンターを真上から見た様子" loading="lazy" decoding="async"></div>
+        <div class="ph rv"><img src="assets/photos/shop-09.jpg" width="1003" height="1568" srcset="assets/photos/shop-09-480w.webp 480w, assets/photos/shop-09-800w.webp 800w, assets/photos/shop-09-1003w.webp 1003w" sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1208px) calc((100vw - 64px) / 2), 556px" alt="ドリッパーとケトルが並ぶ抽出カウンターを真上から見た様子" loading="lazy" decoding="async"></div>
         <figcaption class="pcap rv"><span class="pen">Brew Bar</span><span class="pjp">真上から見た、抽出カウンター。</span></figcaption>
       </figure>
       <figure>
-        <div class="ph rv"><img src="assets/photos/shop-03.jpg" width="960" height="1706" alt="満席の店内でコーヒーを楽しむお客さまたち" loading="lazy" decoding="async"></div>
+        <div class="ph rv"><img src="assets/photos/shop-03.jpg" width="960" height="1706" srcset="assets/photos/shop-03-480w.webp 480w, assets/photos/shop-03-800w.webp 800w, assets/photos/shop-03-960w.webp 960w" sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1208px) calc((100vw - 64px) / 2), 556px" alt="満席の店内でコーヒーを楽しむお客さまたち" loading="lazy" decoding="async"></div>
         <figcaption class="pcap rv"><span class="pen">Full House</span><span class="pjp">気づけば満席。それでも、立ち飲みだから気楽に。</span></figcaption>
       </figure>
       <figure>
-        <div class="ph rv"><img src="assets/photos/shop-21.jpg" width="960" height="1708" alt="魚眼レンズで撮った店内。奥のカウンターに立つお客さまと、席で談笑する二人" loading="lazy" decoding="async"></div>
+        <div class="ph rv"><img src="assets/photos/shop-21.jpg" width="960" height="1708" srcset="assets/photos/shop-21-480w.webp 480w, assets/photos/shop-21-800w.webp 800w, assets/photos/shop-21-960w.webp 960w" sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1208px) calc((100vw - 64px) / 2), 556px" alt="魚眼レンズで撮った店内。奥のカウンターに立つお客さまと、席で談笑する二人" loading="lazy" decoding="async"></div>
         <figcaption class="pcap rv"><span class="pen">Wide View</span><span class="pjp">レンズ越しに、小さな店内をまるごと。</span></figcaption>
       </figure>
       <figure>
-        <div class="ph rv"><img src="assets/photos/shop-24.jpg" width="1108" height="1477" alt="カウンターの奥でドリップするバリスタと、席に並んで待つお客さまたち" loading="lazy" decoding="async"></div>
+        <div class="ph rv"><img src="assets/photos/shop-24.jpg" width="1108" height="1477" srcset="assets/photos/shop-24-480w.webp 480w, assets/photos/shop-24-800w.webp 800w, assets/photos/shop-24-1108w.webp 1108w" sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1208px) calc((100vw - 64px) / 2), 556px" alt="カウンターの奥でドリップするバリスタと、席に並んで待つお客さまたち" loading="lazy" decoding="async"></div>
         <figcaption class="pcap rv"><span class="pen">Pour Over</span><span class="pjp">カウンターの奥で、今日のドリップが始まる。</span></figcaption>
       </figure>
     </div>
@@ -752,31 +754,31 @@ footer .logo img{display:block;margin:0 auto;width:clamp(230px,30vw,340px);heigh
 
     <div class="strip" aria-label="店舗のシーン写真">
       <div class="card">
-        <div class="ph rv"><img src="assets/photos/shop-13.jpg" width="1108" height="1477" alt="店舗前に集まった7Runningのランナーたち" loading="lazy" decoding="async"></div>
+        <div class="ph rv"><img src="assets/photos/shop-13.jpg" width="1108" height="1477" srcset="assets/photos/shop-13-480w.webp 480w, assets/photos/shop-13-800w.webp 800w, assets/photos/shop-13-1108w.webp 1108w" sizes="(max-width: 460px) 74vw, 340px" alt="店舗前に集まった7Runningのランナーたち" loading="lazy" decoding="async"></div>
         <p class="pcap"><span class="pen">7Running</span><span class="pjp">走ったあとの、一杯と出会い。</span></p>
       </div>
       <div class="card">
-        <div class="ph rv"><img src="assets/photos/shop-20.jpg" width="815" height="1550" alt="COFFEEと書かれた青いドラム缶の前で、飼い主の足元に伏せて笑う犬" loading="lazy" decoding="async"></div>
+        <div class="ph rv"><img src="assets/photos/shop-20.jpg" width="815" height="1550" srcset="assets/photos/shop-20-480w.webp 480w, assets/photos/shop-20-815w.webp 815w" sizes="(max-width: 460px) 74vw, 340px" alt="COFFEEと書かれた青いドラム缶の前で、飼い主の足元に伏せて笑う犬" loading="lazy" decoding="async"></div>
         <p class="pcap"><span class="pen">Good Dog</span><span class="pjp">ドラム缶の前で、いちばんの笑顔。</span></p>
       </div>
       <div class="card">
-        <div class="ph rv"><img src="assets/photos/shop-19.jpg" width="1108" height="1477" alt="壁画の前のベンチでくつろぐ海外からの家族" loading="lazy" decoding="async"></div>
+        <div class="ph rv"><img src="assets/photos/shop-19.jpg" width="1108" height="1477" srcset="assets/photos/shop-19-480w.webp 480w, assets/photos/shop-19-800w.webp 800w" sizes="(max-width: 460px) 74vw, 340px" alt="壁画の前のベンチでくつろぐ海外からの家族" loading="lazy" decoding="async"></div>
         <p class="pcap"><span class="pen">Travelers</span><span class="pjp">世界中から、ようこそ。</span></p>
       </div>
       <div class="card">
-        <div class="ph rv"><img src="assets/photos/shop-18.jpg" width="1034" height="1582" alt="店舗を背景に掲げたテイクアウトのアイスコーヒー" loading="lazy" decoding="async"></div>
+        <div class="ph rv"><img src="assets/photos/shop-18.jpg" width="1034" height="1582" srcset="assets/photos/shop-18-480w.webp 480w, assets/photos/shop-18-800w.webp 800w, assets/photos/shop-18-1034w.webp 1034w" sizes="(max-width: 460px) 74vw, 340px" alt="店舗を背景に掲げたテイクアウトのアイスコーヒー" loading="lazy" decoding="async"></div>
         <p class="pcap"><span class="pen">To Go</span><span class="pjp">街へ連れ出す、一杯。</span></p>
       </div>
       <div class="card">
-        <div class="ph rv"><img src="assets/photos/shop-04.jpg" width="1108" height="1477" alt="ロゴ入りトレイの上のアイスラテ" loading="lazy" decoding="async"></div>
+        <div class="ph rv"><img src="assets/photos/shop-04.jpg" width="1108" height="1477" srcset="assets/photos/shop-04-480w.webp 480w, assets/photos/shop-04-800w.webp 800w, assets/photos/shop-04-1108w.webp 1108w" sizes="(max-width: 460px) 74vw, 340px" alt="ロゴ入りトレイの上のアイスラテ" loading="lazy" decoding="async"></div>
         <p class="pcap"><span class="pen">Iced Latte</span><span class="pjp">夏の定番。</span></p>
       </div>
       <div class="card">
-        <div class="ph rv"><img src="assets/photos/shop-22.jpg" width="1108" height="1477" alt="店先の青いドラム缶を囲み、カップを手に立ち話をする二人" loading="lazy" decoding="async"></div>
+        <div class="ph rv"><img src="assets/photos/shop-22.jpg" width="1108" height="1477" srcset="assets/photos/shop-22-480w.webp 480w, assets/photos/shop-22-800w.webp 800w, assets/photos/shop-22-1108w.webp 1108w" sizes="(max-width: 460px) 74vw, 340px" alt="店先の青いドラム缶を囲み、カップを手に立ち話をする二人" loading="lazy" decoding="async"></div>
         <p class="pcap"><span class="pen">Chat</span><span class="pjp">ドラム缶を囲んで、立ち話。</span></p>
       </div>
       <div class="card">
-        <div class="ph rv"><img src="assets/photos/shop-23.jpg" width="1108" height="1477" alt="店内で缶を手に、肩を組んで笑う三人" loading="lazy" decoding="async"></div>
+        <div class="ph rv"><img src="assets/photos/shop-23.jpg" width="1108" height="1477" srcset="assets/photos/shop-23-480w.webp 480w, assets/photos/shop-23-800w.webp 800w, assets/photos/shop-23-1108w.webp 1108w" sizes="(max-width: 460px) 74vw, 340px" alt="店内で缶を手に、肩を組んで笑う三人" loading="lazy" decoding="async"></div>
         <p class="pcap"><span class="pen">Cheers</span><span class="pjp">缶を手に、はいチーズ。</span></p>
       </div>
     </div>
@@ -803,7 +805,7 @@ footer .logo img{display:block;margin:0 auto;width:clamp(230px,30vw,340px);heigh
     <h2 class="rv">今日の気分で、物語を選ぶ。</h2>
 
     <div class="prod">
-      <div class="ph rv"><img src="assets/specialty.jpg" width="1500" height="1008" alt="7Story.co Specialty 缶入りスペシャルティコーヒー豆" loading="lazy" decoding="async"></div>
+      <div class="ph rv"><img src="assets/specialty.jpg" width="1500" height="1008" srcset="assets/specialty-480w.webp 480w, assets/specialty-800w.webp 800w, assets/specialty-1200w.webp 1200w, assets/specialty-1500w.webp 1500w" sizes="(max-width: 760px) calc(100vw - 48px), (max-width: 1208px) calc((100vw - 108px) / 2), 550px" alt="7Story.co Specialty 缶入りスペシャルティコーヒー豆" loading="lazy" decoding="async"></div>
       <div>
         <p class="en rv">SPECIALTY</p>
         <h3 class="rv">単一農園の、澄んだ一杯。</h3>
@@ -813,7 +815,7 @@ footer .logo img{display:block;margin:0 auto;width:clamp(230px,30vw,340px);heigh
     </div>
 
     <div class="prod flip">
-      <div class="ph rv"><img src="assets/decaf.jpg" width="1500" height="951" alt="7Story.co Decaf デカフェの缶入りコーヒー豆" loading="lazy" decoding="async"></div>
+      <div class="ph rv"><img src="assets/decaf.jpg" width="1500" height="951" srcset="assets/decaf-480w.webp 480w, assets/decaf-800w.webp 800w, assets/decaf-1200w.webp 1200w, assets/decaf-1500w.webp 1500w" sizes="(max-width: 760px) calc(100vw - 48px), (max-width: 1208px) calc((100vw - 108px) / 2), 550px" alt="7Story.co Decaf デカフェの缶入りコーヒー豆" loading="lazy" decoding="async"></div>
       <div>
         <p class="en rv">DECAF</p>
         <h3 class="rv">夜の一杯を、あきらめない。</h3>
@@ -823,7 +825,7 @@ footer .logo img{display:block;margin:0 auto;width:clamp(230px,30vw,340px);heigh
     </div>
 
     <div class="prod">
-      <div class="ph rv"><img src="assets/types3.jpg" width="1500" height="995" alt="7Story.co 3-Types 飲み比べセット" loading="lazy" decoding="async"></div>
+      <div class="ph rv"><img src="assets/types3.jpg" width="1500" height="995" srcset="assets/types3-480w.webp 480w, assets/types3-800w.webp 800w, assets/types3-1200w.webp 1200w, assets/types3-1500w.webp 1500w" sizes="(max-width: 760px) calc(100vw - 48px), (max-width: 1208px) calc((100vw - 108px) / 2), 550px" alt="7Story.co 3-Types 飲み比べセット" loading="lazy" decoding="async"></div>
       <div>
         <p class="en rv">3-TYPES</p>
         <h3 class="rv">飲み比べて、好みに出会う。</h3>
@@ -832,7 +834,7 @@ footer .logo img{display:block;margin:0 auto;width:clamp(230px,30vw,340px);heigh
     </div>
 
     <div class="prod flip">
-      <div class="ph rv"><img src="assets/weekly.jpg" width="1416" height="865" alt="7Story.co 7 Days 曜日ごとの産地が楽しめるセット" loading="lazy" decoding="async"></div>
+      <div class="ph rv"><img src="assets/weekly.jpg" width="1416" height="865" srcset="assets/weekly-480w.webp 480w, assets/weekly-800w.webp 800w, assets/weekly-1200w.webp 1200w, assets/weekly-1416w.webp 1416w" sizes="(max-width: 760px) calc(100vw - 48px), (max-width: 1208px) calc((100vw - 108px) / 2), 550px" alt="7Story.co 7 Days 曜日ごとの産地が楽しめるセット" loading="lazy" decoding="async"></div>
       <div>
         <p class="en rv">7 DAYS</p>
         <h3 class="rv">月曜から日曜まで、世界を一周。</h3>
@@ -843,7 +845,7 @@ footer .logo img{display:block;margin:0 auto;width:clamp(230px,30vw,340px);heigh
 </section>
 
 <div class="banner" style="height:64vh;min-height:380px;">
-  <img src="assets/giftbox.jpg" width="1384" height="1328" alt="7Story.co ギフトボックス" loading="lazy" decoding="async">
+  <img src="assets/giftbox.jpg" width="1384" height="1328" srcset="assets/giftbox-480w.webp 480w, assets/giftbox-800w.webp 800w, assets/giftbox-1200w.webp 1200w, assets/giftbox-1384w.webp 1384w" sizes="max(100vw, 80vh)" alt="7Story.co ギフトボックス" loading="lazy" decoding="async">
   <div class="cap">
     <p class="eyebrow rv">GIFT</p>
     <p class="jp rv" style="font-size:clamp(18px,3vw,26px);font-weight:700;">コーヒー好きへの贈り物に、物語を。</p>
@@ -857,19 +859,19 @@ footer .logo img{display:block;margin:0 auto;width:clamp(230px,30vw,340px);heigh
 
     <div class="craft-grid">
       <figure>
-        <div class="ph rv"><img src="assets/photos/shop-08.jpg" width="960" height="1706" alt="オリガミドリッパーにお湯を注ぐハンドドリップの様子" loading="lazy" decoding="async"></div>
+        <div class="ph rv"><img src="assets/photos/shop-08.jpg" width="960" height="1706" srcset="assets/photos/shop-08-480w.webp 480w, assets/photos/shop-08-800w.webp 800w, assets/photos/shop-08-960w.webp 960w" sizes="(max-width: 900px) calc((100vw - 64px) / 2), (max-width: 1208px) calc((100vw - 96px) / 4), 266px" alt="オリガミドリッパーにお湯を注ぐハンドドリップの様子" loading="lazy" decoding="async"></div>
         <figcaption class="pcap rv"><span class="pen">Pour</span><span class="pjp">蒸らしの30秒から、味が決まる。</span></figcaption>
       </figure>
       <figure>
-        <div class="ph rv"><img src="assets/photos/shop-11.jpg" width="1254" height="1306" alt="抽出したコーヒーをカップに注ぐバリスタ" loading="lazy" decoding="async"></div>
+        <div class="ph rv"><img src="assets/photos/shop-11.jpg" width="1254" height="1306" srcset="assets/photos/shop-11-480w.webp 480w, assets/photos/shop-11-800w.webp 800w, assets/photos/shop-11-1200w.webp 1200w, assets/photos/shop-11-1254w.webp 1254w" sizes="(max-width: 900px) calc((100vw - 64px) / 2), (max-width: 1208px) calc((100vw - 96px) / 4), 266px" alt="抽出したコーヒーをカップに注ぐバリスタ" loading="lazy" decoding="async"></div>
         <figcaption class="pcap rv"><span class="pen">Serve</span><span class="pjp">一杯ずつ、カップへ。</span></figcaption>
       </figure>
       <figure>
-        <div class="ph rv"><img src="assets/photos/shop-05.jpg" width="962" height="1701" alt="エスプレッソトニックにシロップを注ぐ様子" loading="lazy" decoding="async"></div>
+        <div class="ph rv"><img src="assets/photos/shop-05.jpg" width="962" height="1701" srcset="assets/photos/shop-05-480w.webp 480w, assets/photos/shop-05-800w.webp 800w, assets/photos/shop-05-962w.webp 962w" sizes="(max-width: 900px) calc((100vw - 64px) / 2), (max-width: 1208px) calc((100vw - 96px) / 4), 266px" alt="エスプレッソトニックにシロップを注ぐ様子" loading="lazy" decoding="async"></div>
         <figcaption class="pcap rv"><span class="pen">Espresso Tonic</span><span class="pjp">弾ける、夏の一杯。</span></figcaption>
       </figure>
       <figure>
-        <div class="ph rv"><img src="assets/photos/shop-07.jpg" width="1199" height="1365" alt="焙煎したてのコーヒー豆のクローズアップ" loading="lazy" decoding="async"></div>
+        <div class="ph rv"><img src="assets/photos/shop-07.jpg" width="1199" height="1365" srcset="assets/photos/shop-07-480w.webp 480w, assets/photos/shop-07-800w.webp 800w" sizes="(max-width: 900px) calc((100vw - 64px) / 2), (max-width: 1208px) calc((100vw - 96px) / 4), 266px" alt="焙煎したてのコーヒー豆のクローズアップ" loading="lazy" decoding="async"></div>
         <figcaption class="pcap rv"><span class="pen">Beans</span><span class="pjp">缶の中の、主役たち。</span></figcaption>
       </figure>
     </div>
@@ -877,7 +879,7 @@ footer .logo img{display:block;margin:0 auto;width:clamp(230px,30vw,340px);heigh
 </section>
 
 <div class="banner">
-  <img src="assets/photos/shop-12.jpg" width="1576" height="1038" alt="暗がりの中でケトルからドリッパーへお湯を注ぐバリスタ" loading="lazy" decoding="async">
+  <img src="assets/photos/shop-12.jpg" width="1576" height="1038" srcset="assets/photos/shop-12-480w.webp 480w, assets/photos/shop-12-800w.webp 800w, assets/photos/shop-12-1200w.webp 1200w, assets/photos/shop-12-1576w.webp 1576w" sizes="max(100vw, 150vh)" alt="暗がりの中でケトルからドリッパーへお湯を注ぐバリスタ" loading="lazy" decoding="async">
   <div class="cap">
     <p class="eyebrow rv">ONE CUP AT A TIME</p>
     <p class="title rv">HAND DRIP</p>
@@ -915,7 +917,7 @@ footer .logo img{display:block;margin:0 auto;width:clamp(230px,30vw,340px);heigh
 </section>
 
 <div class="banner" style="height:70vh;min-height:420px;">
-  <img src="assets/photos/shop-06.jpg" width="1108" height="1477" alt="夜の街角で明かりが灯る7story.coの店先" loading="lazy" decoding="async">
+  <img src="assets/photos/shop-06.jpg" width="1108" height="1477" srcset="assets/photos/shop-06-480w.webp 480w, assets/photos/shop-06-800w.webp 800w, assets/photos/shop-06-1108w.webp 1108w" sizes="max(100vw, 63vh)" alt="夜の街角で明かりが灯る7story.coの店先" loading="lazy" decoding="async">
   <div class="cap">
     <p class="eyebrow rv">AFTER DARK</p>
     <p class="title rv">OPEN LATE</p>
