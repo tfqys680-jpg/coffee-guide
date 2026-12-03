@@ -81,8 +81,16 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Web fonts load without blocking the first paint; system fonts show until they arrive. -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<!-- Web fonts (about 1.3MB, mostly Japanese) load after the page has loaded, so the
+     photos get the bandwidth first. System fonts show until they arrive; on a first visit
+     the intro screen covers the swap. -->
+<script>
+(function(){
+  var href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@400;500;600&display=swap";
+  function add(){var l=document.createElement("link");l.rel="stylesheet";l.href=href;document.head.appendChild(l);}
+  if(document.readyState==="complete")add();else window.addEventListener("load",add,{once:true});
+})();
+</script>
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@400;500;600&display=swap"></noscript>
 <style>
 :root{
@@ -999,7 +1007,7 @@ footer .logo img{display:block;margin:0 auto;width:clamp(230px,30vw,340px);heigh
   if(showIntro){
     var intro=document.createElement("div");
     intro.id="intro";
-    intro.innerHTML='<p class="en">SPECIALTY COFFEE IN A CAN</p><p class="big"><img src="assets/branding/7story-co-badge-white.png" alt="7story.co" width="800" height="754"></p>';
+    intro.innerHTML='<p class="en">SPECIALTY COFFEE IN A CAN</p><p class="big"><img src="assets/branding/7story-co-badge-white-640.png" alt="7story.co" width="640" height="603"></p>';
     document.body.appendChild(intro);
     setTimeout(function(){intro.classList.add("out");setTimeout(function(){intro.remove();},1000);},1700);
   }
