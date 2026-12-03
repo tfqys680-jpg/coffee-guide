@@ -17,6 +17,63 @@
 <meta property="og:image:height" content="1477">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://7story.co.jp/assets/photos/shop-17.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CafeOrCoffeeShop",
+      "@id": "https://7story.co.jp/#shop",
+      "name": "7story.co",
+      "alternateName": ["7Story.co", "セブンストーリー"],
+      "url": "https://7story.co.jp/",
+      "image": "https://7story.co.jp/assets/photos/shop-17.jpg",
+      "telephone": "+81-6-4400-7829",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "JP",
+        "addressRegion": "大阪府",
+        "addressLocality": "大阪市福島区",
+        "streetAddress": "福島1-2-4 ヤタリュウビル 1F"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["https://schema.org/Monday", "https://schema.org/Tuesday", "https://schema.org/Friday", "https://schema.org/Sunday"],
+          "opens": "10:00",
+          "closes": "19:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["https://schema.org/Wednesday", "https://schema.org/Saturday"],
+          "opens": "10:00",
+          "closes": "18:30"
+        }
+      ],
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=7story.co%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E7%A6%8F%E5%B3%B6%E5%8C%BA%E7%A6%8F%E5%B3%B61-2-4%20%E3%83%A4%E3%82%BF%E3%83%AA%E3%83%A5%E3%82%A6%E3%83%93%E3%83%AB%201F",
+      "servesCuisine": "コーヒー",
+      "paymentAccepted": "電子マネー, QRコード決済（PayPay）",
+      "smokingAllowed": false,
+      "sameAs": [
+        "https://www.instagram.com/7_story.co/",
+        "https://tabelog.com/osaka/A2701/A270108/27149313/"
+      ],
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "株式会社Shinhakkei"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://7story.co.jp/#website",
+      "url": "https://7story.co.jp/",
+      "name": "7Story.co",
+      "inLanguage": "ja",
+      "about": { "@id": "https://7story.co.jp/#shop" }
+    }
+  ]
+}
+</script>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
@@ -267,6 +324,22 @@ summary::after{content:"+";font-family:"Oswald",sans-serif;color:var(--ink);font
 details[open] summary::after{transform:rotate(45deg);}
 details p{font-size:13px;color:#4c473f;padding-top:12px;max-width:640px;}
 
+/* ---- access ---- */
+.access-list{margin-top:44px;border-top:1px solid var(--ink);}
+.access-list>div{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:18px 4px;border-bottom:1px solid var(--line);}
+.access-list dt{font-size:13px;color:var(--mut);font-weight:500;}
+.access-list dd{font-size:14.5px;color:var(--ink);}
+.access-list dd a{color:inherit;}
+.access-list .sub{display:block;font-size:12px;color:var(--mut);}
+.access-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;}
+.btn-line{display:inline-flex;align-items:center;min-height:44px;font-size:13px;letter-spacing:.12em;color:var(--ink);border:1px solid var(--ink);padding:10px 26px;text-decoration:none;transition:background .3s,color .3s;}
+.btn-line:hover,.btn-line:focus-visible{background:var(--ink);color:#fff;}
+.access-note{margin-top:18px;font-size:11px;color:var(--mut);}
+.access-note a{color:inherit;}
+@media(max-width:640px){.access-list>div{grid-template-columns:1fr;gap:4px;padding:16px 4px;}}
+footer address{font-style:normal;margin-bottom:12px;font-size:12px;line-height:1.9;color:#cfc8bb;}
+footer address a{color:inherit;}
+
 /* ---- cta / footer ---- */
 .cta{text-align:center;background:var(--dark);color:#f2efe9;}
 .cta .en{font-size:12px;color:#b8b0a2;margin-bottom:16px;}
@@ -313,6 +386,7 @@ footer .logo img{display:block;margin:0 auto;width:clamp(230px,30vw,340px);heigh
     <a href="#lineup">Line up</a>
     <a href="#brew">Brew</a>
     <a href="#faq">FAQ</a>
+    <a href="#access">Access</a>
   </nav>
 </header>
 
@@ -848,6 +922,31 @@ footer .logo img{display:block;margin:0 auto;width:clamp(230px,30vw,340px);heigh
   </div>
 </div>
 
+<section id="access">
+  <div class="wrap">
+    <p class="sec-en rv">Access</p>
+    <h2 class="rv">店舗情報・アクセス</h2>
+    <p class="lead rv">大阪市福島区、阪神本線「福島駅」から約155m。シャッターを開けたガレージが目印の、立ち飲みのコーヒースタンドです。</p>
+    <dl class="access-list">
+      <div class="rv"><dt>店名</dt><dd>7story.co（セブンストーリー）</dd></div>
+      <div class="rv"><dt>住所</dt><dd>大阪府大阪市福島区福島1-2-4 ヤタリュウビル 1F</dd></div>
+      <div class="rv"><dt>電話</dt><dd><a href="tel:0644007829">06-4400-7829</a></dd></div>
+      <div class="rv"><dt>営業時間</dt><dd>月・火・金・日 10:00〜19:00<br>水・土 10:00〜18:30</dd></div>
+      <div class="rv"><dt>定休日</dt><dd>木曜日</dd></div>
+      <div class="rv"><dt>アクセス</dt><dd>阪神本線「福島駅」から約155m</dd></div>
+      <div class="rv"><dt>お支払い</dt><dd>電子マネー、QRコード決済（PayPay）</dd></div>
+      <div class="rv"><dt>店内・サービス</dt><dd>全席禁煙／テイクアウト可／ペット可<span class="sub">※ペットはテラス席のみ</span></dd></div>
+      <div class="rv"><dt>駐車場</dt><dd>なし</dd></div>
+      <div class="rv"><dt>オープン</dt><dd>2024年11月29日</dd></div>
+    </dl>
+    <div class="access-links rv">
+      <a class="btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=7story.co%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E7%A6%8F%E5%B3%B6%E5%8C%BA%E7%A6%8F%E5%B3%B61-2-4%20%E3%83%A4%E3%82%BF%E3%83%AA%E3%83%A5%E3%82%A6%E3%83%93%E3%83%AB%201F" target="_blank" rel="noopener">Googleマップで開く ↗</a>
+      <a class="btn-line" href="https://tabelog.com/osaka/A2701/A270108/27149313/" target="_blank" rel="noopener">食べログで見る ↗</a>
+    </div>
+    <p class="access-note rv">※営業時間・定休日は変更になる場合があります。最新のお知らせは<a href="https://www.instagram.com/7_story.co/" target="_blank" rel="noopener">Instagram</a>でご確認ください。</p>
+  </div>
+</section>
+
 <section class="cta">
   <div class="wrap">
     <p class="en rv">FIND YOUR STORY</p>
@@ -867,6 +966,7 @@ footer .logo img{display:block;margin:0 auto;width:clamp(230px,30vw,340px);heigh
 <footer>
   <div class="wrap">
     <p class="logo"><img src="assets/branding/7story-co-wordmark-white.png" alt="7STORY.CO" width="1200" height="304" loading="lazy" decoding="async"></p>
+    <address>7story.co（セブンストーリー）<br>大阪府大阪市福島区福島1-2-4 ヤタリュウビル 1F<br>TEL <a href="tel:0644007829">06-4400-7829</a></address>
     <p class="footer-links"><a href="https://mamecan.jp/" target="_blank" rel="noopener">豆缶プロジェクト（オリジナルデザインの豆缶）</a></p>
     <p>本ページは製品紹介と一般的な情報提供を目的としたものです。</p>
     <p class="footer-links"><a href="/analytics-privacy.html">アクセス解析とプライバシー</a> <button type="button" id="analytics-settings" aria-controls="analytics-banner" aria-expanded="false" hidden>アクセス解析の設定</button></p>
