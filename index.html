@@ -81,14 +81,29 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Web fonts (about 1.3MB, mostly Japanese) load after the page has loaded, so the
-     photos get the bandwidth first. System fonts show until they arrive; on a first visit
-     the intro screen covers the swap. -->
+<!-- Web fonts (over 1MB, mostly Japanese) load after the top photo, so it gets the
+     bandwidth first. System fonts show until they arrive. -->
 <script>
 (function(){
   var href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@400;500;600&display=swap";
   function add(){var l=document.createElement("link");l.rel="stylesheet";l.href=href;document.head.appendChild(l);}
-  if(document.readyState==="complete")add();else window.addEventListener("load",add,{once:true});
+  // Start the fonts once the hero photo has been painted, so the photo is never kept
+  // waiting. On the first view of a session the intro screen (about 2.6s) covers the swap.
+  // Later views (fonts usually cached) and reduced-motion users start at the load event.
+  var done=false;
+  function go(){if(!done){done=true;add();}}
+  function onLoad(fn){if(document.readyState==="complete")fn();else window.addEventListener("load",fn,{once:true});}
+  var first=false;
+  try{first=!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("introShown");}catch(e){}
+  if(!first){onLoad(go);}
+  else{
+    try{
+      new PerformanceObserver(function(list){
+        list.getEntries().forEach(function(e){var el=e.element;if(el&&el.tagName==="IMG"&&el.closest("#hero"))setTimeout(go,0);});
+      }).observe({type:"largest-contentful-paint",buffered:true});
+    }catch(e){}
+    onLoad(function(){setTimeout(go,800);});
+  }
 })();
 </script>
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@400;500;600&display=swap"></noscript>
